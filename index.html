@@ -3,68 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AURA GT - Electric. Reimagined.</title>
-<meta name="description" content="AURA GT concept EV. A cinematic scroll experience.">
-<link rel="preload" as="image" href="frames/hero/f-000.webp">
-<link rel="stylesheet" href="style.css">
+<title>NOCTIS - The city is asleep.</title>
+<meta name="description" content="NOCTIS GT-E. A fictional electric grand tourer. The city is asleep; it brings its own light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300;62..125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div id="loader">
-  <div class="loader-brand">AURA&nbsp;GT</div>
-  <div class="loader-bar"><div id="loader-fill"></div></div>
-  <div id="loader-pct">0%</div>
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-word">NOCTIS</div>
+  <div class="pre-line"><div id="pre-fill"></div></div>
+  <div id="pre-count" class="mono">000</div>
 </div>
 
+<!-- CURSOR -->
+<div id="cursor" aria-hidden="true">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="cursor-label" class="mono"></div>
+</div>
+
+<!-- GRAIN -->
+<canvas id="grain" aria-hidden="true"></canvas>
+
+<!-- NAV -->
 <nav id="nav">
-  <div class="nav-brand">AURA&nbsp;GT</div>
-  <div class="nav-links">
-    <a href="#overview">Overview</a>
-    <a href="#design">Design</a>
-    <a href="#specs">Specs</a>
+  <div class="wordmark">NOCTIS</div>
+  <div class="nav-right mono">
+    <a href="#lineup" data-cursor="MENU">Models</a>
+    <a href="#dismantle" data-cursor="MENU">Technology</a>
+    <a href="#reserve" data-cursor="RESERVE">Reserve</a>
   </div>
-  <a class="nav-cta" href="#specs">Reserve</a>
 </nav>
 
-<!-- HERO: pinned canvas, car drives in on scroll -->
-<section id="overview" class="track" data-seq="hero">
+<!-- 01 HERO -->
+<section id="hero" class="pin-wrap">
   <div class="stage">
-    <canvas class="seq-canvas" id="canvas-hero"></canvas>
-    <div class="overlay overlay-hero">
-      <h1 class="hero-title">AURA&nbsp;GT</h1>
-      <p class="hero-sub">Electric. Reimagined.</p>
+    <canvas id="hero-canvas" class="seq"></canvas>
+    <div class="hero-chapter" data-chapter="0">
+      <h1 class="display">NOCTIS</h1>
+      <p class="body-dim">The city is asleep.</p>
+      <p class="mono hint">SCROLL TO WAKE IT<span class="pulse-line"></span></p>
     </div>
-    <div class="scroll-hint"><span></span>Scroll</div>
+    <div class="hero-chapter" data-chapter="1">
+      <h2 class="display">It doesn't need<br>the city's light.</h2>
+    </div>
+    <div class="hero-chapter" data-chapter="2">
+      <h2 class="display">It brings<br>its own.</h2>
+    </div>
+    <div class="hero-chapter" data-chapter="3">
+      <h2 class="display">GT-E</h2>
+      <p class="mono spec-row">0&ndash;100 KM/H 3.1S &middot; 640 KM RANGE &middot; DUAL MOTOR</p>
+      <a class="text-link mono" href="#lineup" data-cursor="VIEW">Discover the GT-E</a>
+    </div>
+    <div id="hud" class="mono">
+      <div id="hud-chapter">01<span class="tick"></span>/04</div>
+      <div id="hud-speed">000 KM/H</div>
+      <div id="hud-dist">0.0 KM</div>
+    </div>
+    <div class="progress-line"><div id="hero-progress"></div></div>
   </div>
 </section>
 
-<!-- EXPLODE: pinned canvas, parts separate on scroll -->
-<section id="design" class="track" data-seq="explode">
+<!-- 02 STATEMENT -->
+<section id="statement">
+  <p class="mono label">02 &mdash; ENGINEERING</p>
+  <h2 class="display" id="statement-line">Every part was designed to disappear into one line of light.</h2>
+</section>
+
+<!-- 03 DISMANTLE -->
+<section id="dismantle" class="pin-wrap">
   <div class="stage">
-    <canvas class="seq-canvas" id="canvas-explode"></canvas>
-    <div class="overlay overlay-explode">
-      <h2>Every part,<br>designed.</h2>
-      <p>One thousand decisions, visible at once.</p>
-    </div>
+    <canvas id="dismantle-canvas" class="seq"></canvas>
+    <h2 class="display section-title">Look closer.</h2>
+    <div id="callouts"></div>
+    <div class="progress-line"><div id="dismantle-progress"></div></div>
   </div>
 </section>
 
-<!-- SPECS -->
-<section id="specs" class="specs">
-  <h2>Numbers that matter.</h2>
-  <div class="spec-grid">
-    <div class="spec-card"><div class="spec-num">2.9<small>s</small></div><div class="spec-label">0-100 km/h</div></div>
-    <div class="spec-card"><div class="spec-num">620<small>km</small></div><div class="spec-label">Range (WLTP)</div></div>
-    <div class="spec-card"><div class="spec-num">480<small>kW</small></div><div class="spec-label">Dual-motor AWD</div></div>
-  </div>
-  <p class="specs-note">Concept study. A trial build in the cinematic scroll style.</p>
+<!-- 04 LINEUP -->
+<section id="lineup">
+  <p class="mono label">03 &mdash; THE LINEUP</p>
+  <h2 class="display lineup-head">Five ways to drive the night.</h2>
+  <div id="slides"></div>
+</section>
+
+<!-- 05 RESERVE -->
+<section id="reserve">
+  <h2 class="display">Drive the night.</h2>
+  <p class="body-dim">The GT-E enters production in 2027. Reservations open now.</p>
+  <button id="reserve-btn" class="mono" data-cursor="RESERVE">RESERVE YOUR NOCTIS</button>
 </section>
 
 <footer>
-  <div class="nav-brand">AURA&nbsp;GT</div>
-  <p>A scrollytelling trial &middot; built with an AI pipeline</p>
+  <div class="wordmark">NOCTIS</div>
+  <div class="foot-cols mono">
+    <div><a href="#lineup">Models</a><a href="#dismantle">Technology</a></div>
+    <div><a href="#reserve">Reserve</a><a href="#hero">Top</a></div>
+    <div><a href="#">Press</a><a href="#">Contact</a></div>
+  </div>
+  <p class="mono fine">&copy; 2026 NOCTIS (fictional brand)</p>
 </footer>
 
+<script src="config.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

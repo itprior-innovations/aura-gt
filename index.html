@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURA GT - Electric. Reimagined.</title>
+<meta name="description" content="AURA GT concept EV. A cinematic scroll experience.">
+<link rel="preload" as="image" href="frames/hero/f-000.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-brand">AURA&nbsp;GT</div>
+  <div class="loader-bar"><div id="loader-fill"></div></div>
+  <div id="loader-pct">0%</div>
+</div>
+
+<nav id="nav">
+  <div class="nav-brand">AURA&nbsp;GT</div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#design">Design</a>
+    <a href="#specs">Specs</a>
+  </div>
+  <a class="nav-cta" href="#specs">Reserve</a>
+</nav>
+
+<!-- HERO: pinned canvas, car drives in on scroll -->
+<section id="overview" class="track" data-seq="hero">
+  <div class="stage">
+    <canvas class="seq-canvas" id="canvas-hero"></canvas>
+    <div class="overlay overlay-hero">
+      <h1 class="hero-title">AURA&nbsp;GT</h1>
+      <p class="hero-sub">Electric. Reimagined.</p>
+    </div>
+    <div class="scroll-hint"><span></span>Scroll</div>
+  </div>
+</section>
+
+<!-- EXPLODE: pinned canvas, parts separate on scroll -->
+<section id="design" class="track" data-seq="explode">
+  <div class="stage">
+    <canvas class="seq-canvas" id="canvas-explode"></canvas>
+    <div class="overlay overlay-explode">
+      <h2>Every part,<br>designed.</h2>
+      <p>One thousand decisions, visible at once.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="specs">
+  <h2>Numbers that matter.</h2>
+  <div class="spec-grid">
+    <div class="spec-card"><div class="spec-num">2.9<small>s</small></div><div class="spec-label">0-100 km/h</div></div>
+    <div class="spec-card"><div class="spec-num">620<small>km</small></div><div class="spec-label">Range (WLTP)</div></div>
+    <div class="spec-card"><div class="spec-num">480<small>kW</small></div><div class="spec-label">Dual-motor AWD</div></div>
+  </div>
+  <p class="specs-note">Concept study. A trial build in the cinematic scroll style.</p>
+</section>
+
+<footer>
+  <div class="nav-brand">AURA&nbsp;GT</div>
+  <p>A scrollytelling trial &middot; built with an AI pipeline</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

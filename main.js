@@ -3,58 +3,11 @@
   const $ = s => document.querySelector(s);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => innerWidth < 768;
-  const frameUrl = (seq, i) => {
-    const f = CONFIG.frames[seq];
-    return (isMobile() ? f.mobilePath : f.path).replace('%04d', String(i + 1).padStart(4, '0'));
-  };
-
-  // ---------- frame store ----------
-  const store = {
-    hero: { images: [], loaded: [], count: CONFIG.frames.hero.count, current: 0, target: 0, lastDrawn: -1 },
-    dismantle: { images: [], loaded: [], count: CONFIG.frames.dismantle.count, current: 0, target: 0, lastDrawn: -1 }
-  };
-
-  function loadRange(seq, from, to, onOne) {
-    const st = store[seq];
-    const jobs = [];
-    for (let i = from; i < to && i < st.count; i++) {
-      jobs.push(new Promise(res => {
-        const img = new Image();
-        img.src = frameUrl(seq, i);
-        img.onload = () => img.decode().then(() => { st.images[i] = img; st.loaded[i] = true; onOne && onOne(); res(); }).catch(() => { st.images[i] = img; st.loaded[i] = true; onOne && onOne(); res(); });
-        img.onerror = () => { st.loaded[i] = false; onOne && onOne(); res(); };
-      }));
-    }
-    return Promise.all(jobs);
-  }
-
   // ---------- canvases ----------
   const heroCanvas = $('#hero-canvas'), disCanvas = $('#dismantle-canvas');
 
-  function drawSeq(seq, canvas) {
-    const st = store[seq];
-    const idx = Math.round(st.current);
-    if (idx === st.lastDrawn) return;
-    st.lastDrawn = idx;
-    // nearest loaded frame
-    let img = st.images[idx];
-    if (!img) {
-      for (let d = 1; d < 12 && !img; d++) img = st.images[idx - d] || st.images[idx + d];
-    }
-    if (!img) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#07080A';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    let scale;
-    if (canvas.width >= canvas.height) scale = Math.max(canvas.width / iw, canvas.height / ih); // cover on landscape
-    else scale = canvas.width / iw; // contain (width-fit) on portrait, vertically centred
-    const dw = iw * scale, dh = ih * scale;
-    ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-  }
+  const heroSeq = ScrollCam.seq(heroCanvas, 'assets/frames/hero/manifest.json', { zoom: 1.04 });
+  const disSeq = ScrollCam.seq(disCanvas, 'assets/frames/dismantle/manifest.json', { zoom: 1.04 });
 
   // ---------- section heights ----------
   $('#hero').style.height = CONFIG.sections.hero.height;
@@ -178,10 +131,7 @@
     if (!reduced) {
       // hero
       const hp = progress(heroEl);
-      const hs = store.hero;
-      hs.target = hp * (hs.count - 1);
-      hs.current += (hs.target - hs.current) * 0.15;
-      drawSeq('hero', heroCanvas);
+      heroSeq.setProgress(hp);
       heroProg.style.width = (hp * 100) + '%';
       // chapters
       chapters.forEach((ch, i) => {
@@ -202,10 +152,7 @@
 
       // dismantle
       const dp = progress(disEl);
-      const ds = store.dismantle;
-      ds.target = dp * (ds.count - 1);
-      ds.current += (ds.target - ds.current) * 0.15;
-      drawSeq('dismantle', disCanvas);
+      disSeq.setProgress(dp);
       disProg.style.width = (dp * 100) + '%';
       calloutEls.forEach(c => c.el.classList.toggle('on', dp >= c.at));
 
@@ -233,29 +180,26 @@
   };
 
   function start() {
+    preFill.style.width = '100%';
+    preCount.textContent = '100';
     pre.classList.add('done');
-    drawSeq('hero', heroCanvas);
-    drawSeq('dismantle', disCanvas);
     requestAnimationFrame(tick);
-    // background: rest of hero, then dismantle
-    loadRange('hero', 40, store.hero.count).then(() => loadRange('dismantle', 1, store.dismantle.count));
   }
 
   if (reduced) {
     pre.classList.add('done');
-    // static frames per chapter
-    store.hero.images[0] = new Image(); store.hero.images[0].src = frameUrl('hero', 0);
-    store.hero.images[0].onload = () => { store.hero.loaded[0] = true; drawSeq('hero', heroCanvas); };
-    store.dismantle.images[0] = new Image(); store.dismantle.images[0].src = frameUrl('dismantle', 0);
-    store.dismantle.images[0].onload = () => { store.dismantle.loaded[0] = true; drawSeq('dismantle', disCanvas); };
+    heroSeq.setProgress(0);
+    disSeq.setProgress(0);
   } else {
-    loadRange('hero', 0, 40, bump).then(start);
-    loadRange('dismantle', 0, 1);
+    const t0 = Date.now();
+    const wait = setInterval(() => {
+      if (heroSeq.drew || Date.now() - t0 > 6000) { clearInterval(wait); start(); }
+    }, 80);
   }
 
   addEventListener('resize', () => {
     sizeGrain();
-    store.hero.lastDrawn = -1; store.dismantle.lastDrawn = -1;
-    drawSeq('hero', heroCanvas); drawSeq('dismantle', disCanvas);
+    heroSeq.dirty = true; disSeq.dirty = true;
+    heroSeq.draw(heroSeq.pos); disSeq.draw(disSeq.pos);
   });
 })();

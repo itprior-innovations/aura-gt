@@ -175,7 +175,9 @@
     var m = this.manifest || {};
     /* On a portrait viewport with no portrait frame set, cover-cropping a landscape frame
        magnifies it several times and the film reads as soft. Fit the whole frame instead. */
-    var contain = this.fitMode === 'contain' || (this.fitMode !== 'cover' && portraitMQ.matches && !(m.portrait && m.portrait.count));
+    /* Cover by default: a portrait crop of a landscape frame, aimed by the focal point.
+       Fit-and-blur is opt-in per sequence, only where a crop would destroy the subject. */
+    var contain = this.fitMode === 'contain';
     if (contain) {
       /* Full-bleed look without the crop: a blurred, darkened copy of the same frame fills
          the canvas, the whole sharp frame sits on top at its own aspect. */
